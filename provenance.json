@@ -1,0 +1,141 @@
+{
+  "upstream_repository": "https://github.com/evm-abstract-lab/lean-evm-decompiler",
+  "upstream_revision": "80c9adde9302d768e3d2cb47caa1c344a5362c1b",
+  "previous_base_revision": "c8a79d40dfef22a97493d6fb1e9861af8a8ad1f1",
+  "external_model_upstream": "https://github.com/powdr-labs/evm-semantics",
+  "external_model_fork": "https://github.com/evm-abstract-lab/evm-semantics",
+  "external_model_revision": "2f8714d6ba960a3de67720019b54513f5bc1a2e3",
+  "modules": [
+    {
+      "module": "EvmIR.Bytecode",
+      "source": "Decompiler/Bytecode.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "7cfe8c54f29bdde0ee72f6340c5d2311a22f2f0249cc4d077358501415e077a1"
+    },
+    {
+      "module": "EvmIR.Dispatch",
+      "source": "Decompiler/Dispatch.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "798810f69a2a5f0a3c470d47e4c39ee63eceaacee45b69bf7e02e378e52b2a38"
+    },
+    {
+      "module": "EvmIR.Failure",
+      "source": "Decompiler/Failure.lean",
+      "scope": "all declarations before Failure.ranks; worklist ranks remains in implementation",
+      "sha256": "80d93334cb0b167a0f3a599a45c930f8520e2baac72a93a7e4f601d64966387f"
+    },
+    {
+      "module": "EvmIR.Halt",
+      "source": "Decompiler/Halt.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "96a06898df3895906c71d0465b67db2ff4b4778ed5744d89698cb4d666133895"
+    },
+    {
+      "module": "EvmIR.IR.Block",
+      "source": "Decompiler/IR/Block.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "9eb6b8f9e93edaf94f7189234e6c5f466f5ec9560e864ca5afebde70064b4129"
+    },
+    {
+      "module": "EvmIR.IR.Body",
+      "source": "Decompiler/IR/Body.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "e980afc379f16279126ee66d0e1e74442a3bd41c04c1b7dc7435f1c688e41ba3"
+    },
+    {
+      "module": "EvmIR.IR.Branch",
+      "source": "Decompiler/IR/Branch.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "1076a194c0fc1faa9a37b4b49d11a1961c7718b39992c6bec6baad50fca71673"
+    },
+    {
+      "module": "EvmIR.IR.Calls",
+      "source": "Decompiler/IR/Calls.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "2c88f3ab91a60fbebc85674649c664676e4b5c8379d68be4aac5ba63911f3ec2"
+    },
+    {
+      "module": "EvmIR.IR.Code",
+      "source": "Decompiler/IR/Code.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "778f9650f37fbcbac94cd4a7d02a01f853a66a9122b8b2050f5512fe001a1712"
+    },
+    {
+      "module": "EvmIR.IR.Effects",
+      "source": "Decompiler/IR/Effects.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "c8a379e0aa80905d5e75b9bb44d7cda0e0bf6a7a867961cfc09a043d086b2eab"
+    },
+    {
+      "module": "EvmIR.IR.Evaluate",
+      "source": "Decompiler/IR/Evaluate.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "d70aa68c75812e25d3ced87dbbf5d254d0cdb9746cad2315c28a44b3f11be523"
+    },
+    {
+      "module": "EvmIR.IR.Run",
+      "source": "Decompiler/IR/Run.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "91c7d3729ad24e63ca0cfdbc2e35b516dce057f15f3c1bc80ea661bf114cba8f"
+    },
+    {
+      "module": "EvmIR.IR.Scalar",
+      "source": "Decompiler/IR/Scalar.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "803c04f2e6c4e43661050d436e6d5cd55c0ef4c32361bbcdc4d48621d12726ce"
+    },
+    {
+      "module": "EvmIR.IR.Targets",
+      "source": "Decompiler/IR/Targets.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "e3c782aaf77a39e8f488da3590448dd95b0b9047ade3eee97a69e3af7b6f4d07"
+    },
+    {
+      "module": "EvmIR.IR.Values",
+      "source": "Decompiler/IR/Values.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "cd40eab07deae327482437556152bf532cd6823aea1a74c4db76a1aed7a3a24f"
+    },
+    {
+      "module": "EvmIR.Invocation",
+      "source": "Decompiler/Invocation.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "4e33f04baf8943687ba2b451420d1025ec7bef95367d4ddd32d37f840f4fa61e"
+    },
+    {
+      "module": "EvmIR.Payload",
+      "source": "Decompiler/Payload.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "e99e1e1d6be7f06dda189afa4ed48ce6fb9296ae9e2c6b8b01504c8a9abb0eea"
+    },
+    {
+      "module": "EvmIR.Region",
+      "source": "Decompiler/Region.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "2a66f07763b9d3f5f75303c3fc12f5e2751f0223034f5aa1e1689e80333527ed"
+    },
+    {
+      "module": "EvmIR.SSA",
+      "source": "Decompiler/SSA.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "adec25bba7161975028555c9d462a80fb35d7aa9da6829b06e73c19c34331026"
+    },
+    {
+      "module": "EvmIR.Target",
+      "source": "Decompiler/Target.lean",
+      "scope": "whole module, import prefixes only",
+      "sha256": "34d0273d506881573c082f40f73ae9869c1a50f2af48933f1047b33cc2f179c8"
+    },
+    {
+      "module": "EvmIR.Word",
+      "source": "Decompiler/Word.lean",
+      "scope": "Decompiler.Word only; Graph.Words analysis remains in implementation",
+      "sha256": "515d35c3b308f6682445823746ef6c5831653be35e5dece8bf0e1cc170517449"
+    }
+  ],
+  "adapted_modules": [
+    "EvmIR.DSL",
+    "EvmIR.Semantics"
+  ],
+  "migration": "Existing structured IR and reference Runtime are separated from implementation memory metadata and optimized Activation. No new intermediate language is introduced."
+}

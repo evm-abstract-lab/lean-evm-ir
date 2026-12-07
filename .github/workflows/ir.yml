@@ -1,0 +1,30 @@
+name: High-level IR
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check language boundary and extraction provenance
+        run: python3 scripts/check_boundary.py
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: 'false'
+          build: 'true'
+          build-args: 'EvmIR'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+          leanchecker: 'true'
+          leanchecker-args: '--fresh EvmIR'
+      - name: Check actual IR execution and source admission
+        run: lake env lean --run Tests.lean
