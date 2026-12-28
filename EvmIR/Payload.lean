@@ -109,7 +109,7 @@ theorem matchBytes_exact (cases : List (List UInt8)) (actual : List UInt8) :
   | cons c cs ih =>
     by_cases h : c = actual
     · subst c; simp [matchBytes,Matched.bytes]
-    · simpa only [matchBytes,if_neg h] using ih
+    · simpa only [matchBytes,ite_eq_right h] using ih
 
 /-- Exact byte strings stay visible alongside the ABI interpretation. -/
 def describe (bs : List UInt8) : String := Id.run do

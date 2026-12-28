@@ -23,7 +23,7 @@ def run : List Instr → List UInt256 → Option (List UInt256)
 private theorem step_append {i : Instr} {s out : List UInt256} (tail : List UInt256)
     (ok : step i s = some out) : step i (s++tail) = some (out++tail) := by
   by_cases push : (i == op 0x5f || i.pushSize?.isSome) = true
-  · simp only [step, push, if_true, Option.some.injEq] at ok ⊢
+  · simp only [step, push, ite_true, Option.some.injEq] at ok ⊢
     subst out
     rfl
   · cases ha : arity i.opcode with
@@ -36,7 +36,7 @@ private theorem step_append {i : Instr} {s out : List UInt256} (tail : List UInt
         | some v =>
           simp [step,push,ha,enough,h] at ok
           subst out
-          simp only [step,if_neg push,ha,Option.bind_some,if_pos ext,
+          simp only [step,ite_eq_right push,ha,Option.bind_some,ite_eq_left ext,
             List.take_append_of_le_length enough,List.drop_append_of_le_length enough,h]
           rfl
       · simp [step,push,ha,enough] at ok
