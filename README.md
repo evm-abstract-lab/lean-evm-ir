@@ -53,15 +53,27 @@ files to another repository is not an access-control mechanism.
 ## Provenance and dependencies
 
 The starting point is decompiler commit
-`80c9adde9302d768e3d2cb47caa1c344a5362c1b`. Twenty-one modules preserve existing
-bodies with import-prefix changes, except that `Word` and `Failure` explicitly
-exclude implementation algorithms. `DSL` and `Semantics` are adapted to remove
-analysis metadata and define the reference-runtime boundary. `provenance.json`
-records this scope and preserved-body hashes.
+`80c9adde9302d768e3d2cb47caa1c344a5362c1b`. The original extraction rewrote
+import prefixes in 21 modules and excluded implementation algorithms from
+`Word` and `Failure`. The two adapted modules `DSL` and `Semantics` remove
+analysis metadata and define the reference-runtime boundary.
 
-The EVM fork is pinned to the unchanged upstream commit
-`2f8714d6ba960a3de67720019b54513f5bc1a2e3`. Lean remains at `v4.33.0`, and
-Batteries at `4488d40d070b9700d4d5a6aa342f0d40c31b2a2d`.
+The toolchain is Lean `v4.37.1`. The organization maintains a compatibility
+port of the EVM model from upstream commit
+`2f8714d6ba960a3de67720019b54513f5bc1a2e3`. `lakefile.toml` pins the fork
+commit and `lake-manifest.json` records the exact EVM and Batteries revisions.
+The toolchain update preserves the IR language, admission checks and reference
+execution.
+
+Two proofs use the new Lean lemma names. In `EvmIR.Target`, the proof of
+`step_append` replaces `if_true`, `if_neg` and `if_pos` with `ite_true`,
+`ite_eq_right` and `ite_eq_left`. In `EvmIR.Payload`, the proof of
+`matchBytes_exact` replaces `if_neg` with `ite_eq_right`.
+
+The checker verifies each of the 21 extracted files against its `sha256` in
+`provenance.json`. For the two updated files it also reverses only the specified
+proof edits and checks the original `extracted_sha256`. With `--upstream`, it
+compares all 21 original extractions with the recorded decompiler checkout.
 
 ```sh
 lake build

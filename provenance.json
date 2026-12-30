@@ -4,7 +4,7 @@
   "previous_base_revision": "c8a79d40dfef22a97493d6fb1e9861af8a8ad1f1",
   "external_model_upstream": "https://github.com/powdr-labs/evm-semantics",
   "external_model_fork": "https://github.com/evm-abstract-lab/evm-semantics",
-  "external_model_revision": "2f8714d6ba960a3de67720019b54513f5bc1a2e3",
+  "external_model_revision": "65cdf23fd6287db4f0b8d6bcac3b6d6e0994d90c",
   "modules": [
     {
       "module": "EvmIR.Bytecode",
@@ -105,8 +105,9 @@
     {
       "module": "EvmIR.Payload",
       "source": "Decompiler/Payload.lean",
-      "scope": "whole module, import prefixes only",
-      "sha256": "e99e1e1d6be7f06dda189afa4ed48ce6fb9296ae9e2c6b8b01504c8a9abb0eea"
+      "scope": "whole module, import prefixes and Lean 4.37.1 lemma rename in matchBytes_exact",
+      "extracted_sha256": "e99e1e1d6be7f06dda189afa4ed48ce6fb9296ae9e2c6b8b01504c8a9abb0eea",
+      "sha256": "b9df5f2f819605812f98c4e009dd7179a5e54d223fc67266243dc73fc31b1a41"
     },
     {
       "module": "EvmIR.Region",
@@ -123,8 +124,9 @@
     {
       "module": "EvmIR.Target",
       "source": "Decompiler/Target.lean",
-      "scope": "whole module, import prefixes only",
-      "sha256": "34d0273d506881573c082f40f73ae9869c1a50f2af48933f1047b33cc2f179c8"
+      "scope": "whole module, import prefixes and Lean 4.37.1 lemma renames in step_append",
+      "extracted_sha256": "34d0273d506881573c082f40f73ae9869c1a50f2af48933f1047b33cc2f179c8",
+      "sha256": "81a3fb115526a73697c3e3f22a5c967ffb782bf9a1e2ffaa0e4c90a88100418d"
     },
     {
       "module": "EvmIR.Word",
